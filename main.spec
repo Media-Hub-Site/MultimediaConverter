@@ -1,4 +1,4 @@
-﻿# -*- mode: python ; coding: utf-8 -*-
+# -*- mode: python ; coding: utf-8 -*-
 import sys
 import os
 
@@ -23,6 +23,9 @@ hidden_imports += collect_submodules('core')
 datas = [
     ('assets', 'assets'),
 ]
+
+if os.path.isfile('version.json'):
+    datas.append(('version.json', '.'))
 
 a = Analysis(
     ['main.py'],
